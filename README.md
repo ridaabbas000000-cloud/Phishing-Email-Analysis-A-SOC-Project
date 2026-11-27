@@ -91,5 +91,5 @@ On 17 August 2026, employees reported an email titled "Payroll update: action re
 
   ## 👤 Author
 
-**Your Name**
+**Rida Abbas**
 * **GitHub:** (https://github.com/ridaabbas000000-cloud)
