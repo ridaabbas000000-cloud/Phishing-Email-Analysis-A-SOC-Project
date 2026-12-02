@@ -61,69 +61,46 @@ Using email header analysis, IOC extraction, threat intelligence enrichment, and
 
 ---
 
-## 📧 Email Triage Workflow
+## 📧 Email Investigation Workflow
 
-The investigation followed a structured email triage process similar to the workflow used by SOC analysts.
+### 1. Alert Intake
+- Review the reported email and understand the reason it was flagged.
+- Identify the reporter and relevant email details.
+- Record the initial information for investigation.
 
-### 1. Receive and Review the Reported Email
-- Understand why the user reported the email.
-- Review the reported message and identify suspicious elements.
+### 2. Email Header Analysis
+- Examine the sender, Return-Path and Reply-To fields.
+- Inspect the Received headers to understand the email routing path.
+- Analyse SPF, DKIM and DMARC authentication results.
 
-### 2. Identify Email Details
-- Sender address
-- Recipient address
-- Subject
-- Timestamp
-- Message-ID
+### 3. IOC Analysis
+- Inspect the email body and identify suspicious content.
+- Extract Indicators of Compromise (IOCs), including:
+  - Sender addresses
+  - Domains
+  - IP addresses
+  - URLs
+  - File attachments
+- Enrich identified IOCs using VirusTotal, AbuseIPDB, URLScan and WHOIS.
 
-### 3. Analyse the Sender and Email Headers
-- Examine sender identity and email routing information.
-- Check SPF, DKIM and DMARC authentication results.
-- Identify inconsistencies in the sender information.
+### 4. Campaign Analysis
+- Search simulated message trace logs using Splunk SPL.
+- Identify the number of recipients targeted by the phishing campaign.
+- Investigate user interactions with the suspicious email and links.
 
-### 4. Inspect Email Content
-- Examine suspicious wording and social engineering techniques.
-- Identify suspicious URLs and attachments.
-- Look for impersonation of legitimate organisations.
+### 5. Compromise Analysis
+- Review sign-in logs of users who clicked the phishing link.
+- Investigate suspicious authentication activity.
+- Determine whether any accounts were compromised in the simulated environment.
 
-### 5. Investigate URLs and Attachments
-- Extract suspicious URLs and file indicators.
-- Examine their reputation using threat intelligence sources.
-- Identify potentially malicious destinations or files.
+### 6. Containment and Escalation
+- Identify appropriate containment and remediation recommendations.
+- Escalate confirmed incidents to the Incident Response team for further investigation.
 
-### 6. Search the Environment
-- Identify other recipients who received the same email.
-- Determine whether the message is part of a wider phishing campaign.
-- Scope the potential impact.
-
-### 7. Investigate User Activity
-- Identify users who clicked the phishing link.
-- Investigate whether credentials were submitted.
-- Determine the extent of user interaction.
-
-### 8. Investigate Account and Endpoint Activity
-- Review relevant sign-in activity.
-- Look for suspicious authentication patterns.
-- Investigate potential account compromise.
-
-### 9. Determine the Investigation Verdict
-Classify the reported email based on the available evidence:
-
-- Phishing
-- Spam
-- Malicious attachment
-- Credential phishing
-- Business Email Compromise (BEC)
-- Legitimate email / False Positive
-
-### 10. Respond and Document
-- Escalate confirmed security incidents.
-- Recommend containment and remediation actions.
-- Document evidence, findings and investigation outcomes.
-
-**Email Triage Flow:**
-
-`Reported Email → Sender & Recipient → Email Content → URLs & Attachments → Header Analysis → Environment Search → User Activity → Account Investigation → Verdict → Documentation`
+### 7. Documentation
+- Prepare the SOC incident report.
+- Document investigation findings, evidence, timeline and IOCs.
+- Include relevant MITRE ATT&CK technique mappings.
 
 ---
 
